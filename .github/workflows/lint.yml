@@ -321,7 +321,7 @@ jobs:
       # missing release. The corresponding asset is still checked via gh.
       - name: Fetch the published Code - OSS server source tag
         run: |
-          version="$(tr -d '\\r\\n' < VSCODE_VERSION)"
+          version="$(tr -d '[:space:]' < VSCODE_VERSION)"
           git fetch --no-tags https://github.com/rmyndharis/VSCodroid.git \
             "refs/tags/server-${version}:refs/tags/server-${version}"
 
