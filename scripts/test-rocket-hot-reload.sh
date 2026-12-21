@@ -28,9 +28,11 @@ echo "== Command wiring =="
 for id in doctor adbDevices adbPair adbConnect hotswanSetup hotswanRun hotswanReload hotswanWatch ytlogRun ytlogReload; do
   grep -Fq "rocket.hotReload.$id" "$EXT/extension.js"
 done
-for action in doctor devices pair connect hotswan-run hotswan-reload hotswan-watch ytlog-run ytlog-reload; do
+for action in doctor devices pair connect; do
   grep -Fq "  $action)" "$HELPER"
 done
+grep -Fq '  hotswan-run|hotswan-reload|hotswan-watch)' "$HELPER"
+grep -Fq '  ytlog-run|ytlog-reload)' "$HELPER"
 
 echo "== No MCP integration =="
 if grep -RniE '(@modelcontextprotocol|mcp-server|mcp__|MCP server|MCP protocol)' "$EXT"; then
