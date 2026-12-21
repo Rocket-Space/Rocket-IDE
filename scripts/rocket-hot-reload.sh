@@ -7,7 +7,7 @@ info() { printf 'rocket-hot-reload: %s\n' "$*"; }
 need() { command -v "$1" >/dev/null 2>&1 || die "Required command not found: $1"; }
 usage() {
   cat <<'USAGE'
-Rocket Hot Reload — VSCodroid helper
+Rocket Hot Reload : VSCodroid helper
 Usage:
   rocket-hot-reload doctor [project-dir]
   rocket-hot-reload devices
