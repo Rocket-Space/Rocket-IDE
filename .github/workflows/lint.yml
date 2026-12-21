@@ -319,8 +319,11 @@ jobs:
       # by the canonical VSCodroid repository, so fetch that one public tag
       # explicitly rather than treating the fork's empty tag namespace as a
       # missing release. The corresponding asset is still checked via gh.
-      - name: Fetch the published Code - OSS server source tag
+      - name: Fetch upstream release tags and the published server source tag
         run: |
+          # The fork does not inherit upstream release tags. The extension
+          # version checker needs v* tags; the server checker needs server-*.
+          git fetch --no-tags https://github.com/rmyndharis/VSCodroid.git '+refs/tags/v*:refs/tags/v*'
           version="$(tr -d '[:space:]' < VSCODE_VERSION)"
           git fetch --no-tags https://github.com/rmyndharis/VSCodroid.git \
             "refs/tags/server-${version}:refs/tags/server-${version}"
