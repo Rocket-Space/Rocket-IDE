@@ -67,7 +67,13 @@ function activate(context) {
             prompt: 'Enter the generated hotRun Gradle task for your app module.',
             value: ':app:hotRunDebug'
         });
-        if (task?.trim()) run('./gradlew ' + task.trim() + ' --auto', 'Rocket Hot Reload — ytlog');
+        if (task?.trim()) {
+            if (!/^:[A-Za-z0-9_:-]+$/.test(task.trim())) {
+                vscode.window.showErrorMessage('Gradle task must use a project task path such as :app:hotRunDebug.');
+                return;
+            }
+            run('./gradlew ' + task.trim() + ' --auto', 'Rocket Hot Reload — ytlog');
+        }
     });
     register('rocket.hotReload.ytlogReload', async () => {
         const task = await vscode.window.showInputBox({
@@ -75,7 +81,13 @@ function activate(context) {
             prompt: 'Enter the generated reload Gradle task for your app module.',
             value: ':app:reload'
         });
-        if (task?.trim()) run('./gradlew ' + task.trim(), 'Rocket Hot Reload — ytlog');
+        if (task?.trim()) {
+            if (!/^:[A-Za-z0-9_:-]+$/.test(task.trim())) {
+                vscode.window.showErrorMessage('Gradle task must use a project task path such as :app:reload.');
+                return;
+            }
+            run('./gradlew ' + task.trim(), 'Rocket Hot Reload — ytlog');
+        }
     });
 }
 
