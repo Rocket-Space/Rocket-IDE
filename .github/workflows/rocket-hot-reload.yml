@@ -3,15 +3,12 @@ name: Rocket Hot Reload Integration
 on:
   pull_request:
     branches: [main]
-  push:
-    branches:
-      - "rocket/**"
 
 permissions:
   contents: read
 
 concurrency:
-  group: rocket-hot-reload-${{ github.event_name }}-${{ github.ref }}-${{ github.sha }}
+  group: rocket-hot-reload-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
