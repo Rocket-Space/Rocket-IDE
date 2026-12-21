@@ -46,21 +46,21 @@ function activate(context) {
 
     register('rocket.hotReload.doctor', () => run(
         'printf "== Java ==\\n"; java -version 2>&1; printf "\\n== ADB ==\\n"; adb version; adb devices -l; printf "\\n== HotSwan ==\\n"; (hotswan --version || true); printf "\\n== Gradle ==\\n"; (./gradlew --version || true)',
-        'Rocket Hot Reload — Doctor'
+        'Rocket Hot Reload : Doctor'
     ));
-    register('rocket.hotReload.adbDevices', () => run('adb devices -l', 'Rocket Hot Reload — ADB'));
+    register('rocket.hotReload.adbDevices', () => run('adb devices -l', 'Rocket Hot Reload : ADB'));
     register('rocket.hotReload.adbPair', async () => {
         const endpoint = await askEndpoint('Pair Wireless ADB', 'Enter the pairing address and pairing port shown by Android Wireless debugging.');
-        if (endpoint) run('adb pair ' + shellQuote(endpoint), 'Rocket Hot Reload — ADB Pair');
+        if (endpoint) run('adb pair ' + shellQuote(endpoint), 'Rocket Hot Reload : ADB Pair');
     });
     register('rocket.hotReload.adbConnect', async () => {
         const endpoint = await askEndpoint('Connect Wireless ADB', 'Enter the separate IP address and connection port shown by Android Wireless debugging.');
-        if (endpoint) run('adb connect ' + shellQuote(endpoint), 'Rocket Hot Reload — ADB Connect');
+        if (endpoint) run('adb connect ' + shellQuote(endpoint), 'Rocket Hot Reload : ADB Connect');
     });
-    register('rocket.hotReload.hotswanSetup', () => run('hotswan setup --apply', 'Rocket Hot Reload — HotSwan Setup'));
-    register('rocket.hotReload.hotswanRun', () => run('hotswan run', 'Rocket Hot Reload — HotSwan'));
-    register('rocket.hotReload.hotswanReload', () => run('hotswan reload', 'Rocket Hot Reload — HotSwan'));
-    register('rocket.hotReload.hotswanWatch', () => run('hotswan watch', 'Rocket Hot Reload — HotSwan'));
+    register('rocket.hotReload.hotswanSetup', () => run('hotswan setup --apply', 'Rocket Hot Reload : HotSwan Setup'));
+    register('rocket.hotReload.hotswanRun', () => run('hotswan run', 'Rocket Hot Reload : HotSwan'));
+    register('rocket.hotReload.hotswanReload', () => run('hotswan reload', 'Rocket Hot Reload : HotSwan'));
+    register('rocket.hotReload.hotswanWatch', () => run('hotswan watch', 'Rocket Hot Reload : HotSwan'));
     register('rocket.hotReload.ytlogRun', async () => {
         const task = await vscode.window.showInputBox({
             title: 'ytlog Run Task',
@@ -72,7 +72,7 @@ function activate(context) {
                 vscode.window.showErrorMessage('Gradle task must use a project task path such as :app:hotRunDebug.');
                 return;
             }
-            run('./gradlew ' + task.trim() + ' --auto', 'Rocket Hot Reload — ytlog');
+            run('./gradlew ' + task.trim() + ' --auto', 'Rocket Hot Reload : ytlog');
         }
     });
     register('rocket.hotReload.ytlogReload', async () => {
@@ -86,7 +86,7 @@ function activate(context) {
                 vscode.window.showErrorMessage('Gradle task must use a project task path such as :app:reload.');
                 return;
             }
-            run('./gradlew ' + task.trim(), 'Rocket Hot Reload — ytlog');
+            run('./gradlew ' + task.trim(), 'Rocket Hot Reload : ytlog');
         }
     });
 }
