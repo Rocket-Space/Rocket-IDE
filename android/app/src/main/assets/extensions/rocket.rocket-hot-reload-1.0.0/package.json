@@ -1,0 +1,27 @@
+{
+  "name": "rocket-hot-reload",
+  "displayName": "Rocket Hot Reload",
+  "description": "Wireless ADB, Compose HotSwan CLI and Android Compose Hot Reload controls for VSCodroid.",
+  "version": "1.0.0",
+  "publisher": "rocket",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "browser": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "rocket.hotReload.doctor", "title": "Rocket Hot Reload: Diagnose Environment" },
+      { "command": "rocket.hotReload.adbDevices", "title": "Rocket Hot Reload: List ADB Devices" },
+      { "command": "rocket.hotReload.adbPair", "title": "Rocket Hot Reload: Pair Wireless ADB" },
+      { "command": "rocket.hotReload.adbConnect", "title": "Rocket Hot Reload: Connect Wireless ADB" },
+      { "command": "rocket.hotReload.hotswanSetup", "title": "Rocket Hot Reload: Configure HotSwan in Project" },
+      { "command": "rocket.hotReload.hotswanRun", "title": "Rocket Hot Reload: Run with HotSwan" },
+      { "command": "rocket.hotReload.hotswanReload", "title": "Rocket Hot Reload: Reload with HotSwan" },
+      { "command": "rocket.hotReload.hotswanWatch", "title": "Rocket Hot Reload: Watch with HotSwan" },
+      { "command": "rocket.hotReload.ytlogRun", "title": "Rocket Hot Reload: Run with ytlog" },
+      { "command": "rocket.hotReload.ytlogReload", "title": "Rocket Hot Reload: Reload with ytlog" }
+    ]
+  }
+}
