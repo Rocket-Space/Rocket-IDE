@@ -54,7 +54,7 @@ Pairing and connection ports are different. They may change after Wi-Fi changes 
 
 ## Workspace helper
 
-scripts/rocket-hot-reload.sh dispatches diagnostics, wireless ADB pairing/connection, and the selected engine's run/reload commands. It deliberately does not download binaries or silently modify target Gradle files.
+VSCodroid bundles the Rocket Hot Reload workbench extension. Open the Command Palette and search for Rocket Hot Reload to access environment diagnostics, ADB device listing/pairing/connection, HotSwan setup/run/reload/watch, and ytlog run/reload. The extension opens the integrated terminal and executes the commands in the current workspace; it does not install binaries or silently modify target Gradle files. The scripts/rocket-hot-reload.sh dispatcher is also available for direct terminal use.
 
 Examples:
 - bash scripts/rocket-hot-reload.sh doctor /path/to/compose-project
