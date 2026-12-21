@@ -82,11 +82,11 @@ case "$ACTION" in
     check_project; select_device
     TASK="${1:-}"
     if [[ "$ACTION" == "ytlog-run" ]]; then
-      TASK="${TASK:-hotRunDebug}"
+      TASK="${TASK:-:app:hotRunDebug}"
       [[ "$TASK" == *hotRun* ]] || die "Expected a hotRun Gradle task."
       (cd "$PROJECT" && ANDROID_SERIAL="$ANDROID_SERIAL" ./gradlew "$TASK" --auto)
     else
-      TASK="${TASK:-reload}"
+      TASK="${TASK:-:app:reload}"
       [[ "$TASK" == *reload* ]] || die "Expected a reload Gradle task."
       (cd "$PROJECT" && ANDROID_SERIAL="$ANDROID_SERIAL" ./gradlew "$TASK")
     fi
