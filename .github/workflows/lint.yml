@@ -314,6 +314,20 @@ jobs:
       # whenever a server input changed since the last publish, so lint does not run
       # it. This builds throwaway repositories from a copy of the real cache key and
       # changes one input at a time.
+      # Forks do not inherit upstream Git tags. The release checker below
+      # compares this checkout against the exact server source commit published
+      # by the canonical VSCodroid repository, so fetch that one public tag
+      # explicitly rather than treating the fork's empty tag namespace as a
+      # missing release. The corresponding asset is still checked via gh.
+      - name: Fetch upstream release tags and the published server source tag
+        run: |
+          # The fork does not inherit upstream release tags. The extension
+          # version checker needs v* tags; the server checker needs server-*.
+          git fetch --no-tags https://github.com/rmyndharis/VSCodroid.git '+refs/tags/v*:refs/tags/v*'
+          version="$(tr -d '[:space:]' < VSCODE_VERSION)"
+          git fetch --no-tags https://github.com/rmyndharis/VSCodroid.git \
+            "refs/tags/server-${version}:refs/tags/server-${version}"
+
       - name: Check the release refuses a server built from other inputs
         run: python3 scripts/test-check-server-published.py
 

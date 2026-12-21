@@ -20,6 +20,7 @@ You do not need to read all of this file before making a first change.
 4. **Know what CI checks on every pull request:**
    - `build.yml`: Code - OSS server tree, debug APK (`assembleDebug`), JVM unit tests (`testDebugUnitTest`), and compiling the instrumented suite (`assembleDebugAndroidTest`).
    - `lint.yml`: Android Lint, repository self-checks (`scripts/check-*.py`), and JavaScript/Python script tests (`scripts/test-*.js`, `scripts/test-*.py`).
+   - `rocket-hot-reload.yml`: shell/JavaScript syntax, extension manifest, command wiring, and the no-MCP constraint (`scripts/test-rocket-hot-reload.sh`).
    - `r8.yml`: R8, resource shrinking, and `lintVitalRelease` when build config, keep rules, or app sources change.
 5. **Go deeper when needed:** see [Development Setup](#development-setup) for step-by-step asset scripts, [Building](#building) for release and dependency verification, [Testing on Device](#testing-on-device) and [The on-device test suite](#the-on-device-test-suite) for arm64 emulator/device runs, and [Continuous Integration](#continuous-integration) for all ten workflows.
 
